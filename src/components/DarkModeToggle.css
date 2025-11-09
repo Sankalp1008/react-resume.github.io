@@ -1,0 +1,268 @@
+/* Dark Mode Toggle Button */
+.dark-mode-toggle {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 3s ease-in-out infinite;
+  overflow: hidden;
+}
+
+/* Icon Wrapper */
+.toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Icon Animations */
+.toggle-icon i {
+  font-size: 1.8rem;
+  transition: all 0.4s ease;
+  animation: icon-fade-in 0.4s ease;
+}
+
+@keyframes icon-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-180deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Moon Icon Specific Styling */
+.icon-moon {
+  color: #ffd700;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+}
+
+/* Sun Icon Specific Styling */
+.icon-sun {
+  color: #fff8dc;
+  filter: drop-shadow(0 0 8px rgba(255, 248, 220, 0.6));
+  animation: icon-fade-in 0.4s ease, sun-pulse 2s ease-in-out infinite;
+}
+
+@keyframes sun-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(180deg);
+  }
+}
+
+/* Light Mode Active - Orange/Red Gradient */
+.dark-mode-toggle.light-active {
+  background: linear-gradient(135deg, #f06000, #e05500);
+  box-shadow: 0 4px 20px rgba(240, 96, 0, 0.5), 0 0 30px rgba(240, 96, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Dark Mode Active - Blue/Purple Gradient */
+.dark-mode-toggle.dark-active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5), 0 0 30px rgba(139, 92, 246, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Add glow pulse for dark mode */
+.dark-mode-toggle.dark-active {
+  animation: float 3s ease-in-out infinite, glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5), 0 0 30px rgba(139, 92, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 25px rgba(99, 102, 241, 0.7), 0 0 40px rgba(139, 92, 246, 0.5);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Hover states - different for each mode */
+.dark-mode-toggle.light-active:hover {
+  transform: scale(1.15) rotate(15deg) !important;
+  box-shadow: 0 8px 40px rgba(240, 96, 0, 0.7), 0 0 50px rgba(240, 96, 0, 0.4);
+  animation: none;
+}
+
+.dark-mode-toggle.light-active:hover .icon-moon {
+  transform: scale(1.2) rotate(-20deg);
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+}
+
+.dark-mode-toggle.dark-active:hover {
+  transform: scale(1.15) rotate(-15deg) !important;
+  box-shadow: 0 8px 40px rgba(99, 102, 241, 0.7), 0 0 50px rgba(139, 92, 246, 0.5);
+  animation: none;
+}
+
+.dark-mode-toggle.dark-active:hover .icon-sun {
+  transform: scale(1.2) rotate(360deg);
+  filter: drop-shadow(0 0 15px rgba(255, 248, 220, 0.9));
+}
+
+.dark-mode-toggle:active {
+  transform: scale(0.95) !important;
+}
+
+.dark-mode-toggle.light-active:focus {
+  outline: 2px solid #f06000;
+  outline-offset: 3px;
+}
+
+.dark-mode-toggle.dark-active:focus {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 3px;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .s-about,
+body.dark-mode .s-resume,
+body.dark-mode .s-portfolio,
+body.dark-mode .s-testimonials,
+body.dark-mode .s-contact {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+  color: #ffffff !important;
+}
+
+body.dark-mode p,
+body.dark-mode .ab,
+body.dark-mode .exp {
+  color: #b0b0b0 !important;
+}
+
+body.dark-mode .folio-item__card {
+  background: #2a2a2a !important;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .folio-item__title {
+  color: #ffffff !important;
+}
+
+body.dark-mode .folio-item__description {
+  color: #b0b0b0 !important;
+}
+
+body.dark-mode .tech-badge {
+  background: linear-gradient(135deg, #3a3a3a, #2a2a2a) !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .stat-item {
+  background: linear-gradient(135deg, #2a2a2a, #1f1f1f) !important;
+}
+
+body.dark-mode .testimonial-card {
+  background: #2a2a2a !important;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .testimonial-text {
+  color: #b0b0b0 !important;
+}
+
+body.dark-mode .testimonial-name {
+  color: #ffffff !important;
+}
+
+body.dark-mode .skill-bar-container {
+  background: #2a2a2a !important;
+}
+
+body.dark-mode .skill-name {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .s-footer {
+  background-color: #0a0a0a !important;
+}
+
+body.dark-mode .resume-block {
+  border-left-color: #f06000 !important;
+}
+
+body.dark-mode .contact-block__content a {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .s-hero {
+  background-color: #0f0f0f !important;
+}
+
+body.dark-mode .s-header {
+  background: rgba(10, 10, 10, 0.95) !important;
+}
+
+body.dark-mode .s-header.scrolled {
+  background: rgba(5, 5, 5, 0.98) !important;
+}
+
+body.dark-mode .resume-block__header-meta {
+  color: #b0b0b0 !important;
+}
+
+body.dark-mode .contact-item {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .section-header-allcaps {
+  color: #ffffff !important;
+}
+
+@media screen and (max-width: 768px) {
+  .dark-mode-toggle {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.2rem;
+  }
+
+  .toggle-icon i {
+    font-size: 1.4rem;
+  }
+}
+
